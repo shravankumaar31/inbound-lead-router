@@ -1,0 +1,326 @@
+{
+  "name": "Inbound Lead Router",
+  "nodes": [
+    {
+      "id": "904dcaf0-8e33-4622-8cc2-ca7ea159bdb5",
+      "name": "Inbound Lead Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        300
+      ],
+      "webhookId": "c4012138-6290-42bf-a727-8e43af8216e5",
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "inbound-lead",
+        "responseMode": "responseNode",
+        "options": {}
+      }
+    },
+    {
+      "id": "3e43ad93-3fe5-4736-a9d9-231319826d07",
+      "name": "Route Lead (AI agent)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        240,
+        300
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://router:8000/route",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.body) }}",
+        "options": {
+          "timeout": 60000
+        }
+      }
+    },
+    {
+      "id": "834e17a1-0f75-4067-9d47-e7738ba30a61",
+      "name": "Respond with Decision",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        480,
+        100
+      ],
+      "parameters": {
+        "respondWith": "firstIncomingItem",
+        "options": {}
+      }
+    },
+    {
+      "id": "10f81e69-24ec-4690-8497-77f4dc1598d9",
+      "name": "Switch on Queue",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        480,
+        300
+      ],
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "21f66419-db57-4c7d-a575-5cb662f19ac6",
+                    "leftValue": "={{ $json.route.queue }}",
+                    "rightValue": "sales",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Sales"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "df4d8c40-f27d-4695-a54a-66637ddb7706",
+                    "leftValue": "={{ $json.route.queue }}",
+                    "rightValue": "needs_review",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Needs Review"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "144f62fd-0bc2-4e65-9d9c-409d42c3590b",
+                    "leftValue": "={{ $json.route.queue }}",
+                    "rightValue": "nurture",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Nurture"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "e9eae496-20e1-4d30-9f62-42a00d77d969",
+                    "leftValue": "={{ $json.route.queue }}",
+                    "rightValue": "disqualified",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Disqualified"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "d7d49946-8024-41c3-910d-4b55915792cc",
+      "name": "Slack: Alert Owner",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        760,
+        160
+      ],
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#sales-alerts",
+          "mode": "name"
+        },
+        "messageType": "text",
+        "text": "=:rotating_light: *Tier {{ $json.qualification.tier }} lead* for *{{ $json.route.owner }}* (SLA {{ $json.route.sla_minutes }} min)\n*{{ $json.lead.first_name }} {{ $json.lead.last_name }}*, {{ $json.lead.title || 'no title' }} at *{{ $json.enrichment.company ? $json.enrichment.company.name : $json.lead.email.split('@')[1] }}*\nICP score {{ $json.qualification.score.total }}/100 \u00b7 {{ $json.route.segment }} \u00b7 {{ $json.route.territory }}\n{{ $json.qualification.reasons.map(r => '\u2022 ' + r).join('\\n') }}",
+        "otherOptions": {}
+      }
+    },
+    {
+      "id": "32704c53-9777-401b-a274-4acd94db4eb0",
+      "name": "Slack: Review Queue",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        760,
+        340
+      ],
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#revops-review",
+          "mode": "name"
+        },
+        "messageType": "text",
+        "text": "=:mag: *Lead needs review*: {{ $json.lead.email }}\nAgent said tier {{ $json.qualification.tier }} (confidence {{ $json.qualification.confidence }}), rules said {{ $json.qualification.score.rule_tier }}.\nWhy: {{ $json.route.reasons.join('; ') }}\nDecision: http://localhost:8000/decisions/{{ $json.lead.id }}",
+        "otherOptions": {}
+      }
+    },
+    {
+      "id": "73741cfd-6c22-4934-9cba-2120678fdc0a",
+      "name": "HubSpot: Upsert Contact",
+      "type": "n8n-nodes-base.hubspot",
+      "typeVersion": 2.3,
+      "position": [
+        1020,
+        240
+      ],
+      "parameters": {
+        "authentication": "appToken",
+        "resource": "contact",
+        "operation": "upsert",
+        "email": "={{ $('Route Lead (AI agent)').item.json.lead.email }}",
+        "additionalFields": {
+          "firstName": "={{ $('Route Lead (AI agent)').item.json.lead.first_name }}",
+          "lastName": "={{ $('Route Lead (AI agent)').item.json.lead.last_name }}",
+          "jobTitle": "={{ $('Route Lead (AI agent)').item.json.lead.title }}",
+          "companyName": "={{ $('Route Lead (AI agent)').item.json.enrichment.company ? $('Route Lead (AI agent)').item.json.enrichment.company.name : '' }}"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "d104c53e-e61b-4edc-a834-fa70941bd748",
+      "name": "Disqualified: Log Only",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        760,
+        520
+      ],
+      "parameters": {}
+    }
+  ],
+  "connections": {
+    "Inbound Lead Webhook": {
+      "main": [
+        [
+          {
+            "node": "Route Lead (AI agent)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route Lead (AI agent)": {
+      "main": [
+        [
+          {
+            "node": "Respond with Decision",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Switch on Queue",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch on Queue": {
+      "main": [
+        [
+          {
+            "node": "Slack: Alert Owner",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Slack: Review Queue",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "HubSpot: Upsert Contact",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Disqualified: Log Only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Slack: Alert Owner": {
+      "main": [
+        [
+          {
+            "node": "HubSpot: Upsert Contact",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

@@ -1,0 +1,30 @@
+# One command for the full stack: `docker compose up --build`
+#   router -> http://localhost:8000/docs   (FastAPI, demo mode unless ANTHROPIC_API_KEY is set)
+#   n8n    -> http://localhost:5678        (import n8n/inbound-lead-router.json)
+services:
+  router:
+    build: .
+    environment:
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      LEADROUTER_MODEL: ${LEADROUTER_MODEL:-claude-haiku-5-5}
+      LEADROUTER_PROVIDER: ${LEADROUTER_PROVIDER:-fixtures}
+      SLACK_WEBHOOK_URL: ${SLACK_WEBHOOK_URL:-}
+    ports: ["8000:8000"]
+    volumes: [router-data:/data]
+
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:${N8N_VERSION:-latest}
+    environment:
+      N8N_SECURE_COOKIE: "false"   # local http only; remove behind HTTPS
+      GENERIC_TIMEZONE: ${TZ:-UTC}
+    ports: ["5678:5678"]
+    volumes:
+      - n8n-data:/home/node/.n8n
+      - ./n8n:/workflows:ro
+    depends_on:
+      router:
+        condition: service_healthy
+
+volumes:
+  router-data:
+  n8n-data:

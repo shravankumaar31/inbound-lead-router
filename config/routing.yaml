@@ -1,0 +1,34 @@
+segments:                 # first match wins (ordered by min_employees, descending)
+  - {name: enterprise, min_employees: 1000}
+  - {name: mid_market, min_employees: 200}
+  - {name: smb, min_employees: 0}
+
+territories:
+  NA: [US, CA]
+  EMEA: [GB, DE, FR, NL, "NO", SE, ES, IT, IE]   # quote "NO": unquoted YAML reads it as false
+  APAC: [AU, IN, SG, JP, NZ]
+default_territory: ROW
+
+# Round-robin pools: owners[segment][territory], falling back to owners[segment][default].
+owners:
+  enterprise:
+    NA: [ava.patel, ben.ortiz]
+    EMEA: [chloe.martin]
+    APAC: [daniel.kim]
+    default: [ava.patel]
+  mid_market:
+    NA: [elena.rossi, femi.adeyemi]
+    EMEA: [greta.larsen]
+    APAC: [hiro.tanaka]
+    default: [elena.rossi]
+  smb:
+    default: [smb-pod-1, smb-pod-2]
+
+# Existing customers go to their account owner, whatever the score.
+existing_accounts:
+  pinecrest-saas.com: maya.chen
+
+review_owner: revops-review
+nurture_owner: marketing-nurture
+
+sla_minutes: {A: 5, B: 60}

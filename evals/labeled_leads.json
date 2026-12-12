@@ -1,0 +1,655 @@
+[
+  {
+    "lead": {
+      "id": "l01",
+      "email": "sarah.lee@northwindanalytics.com",
+      "first_name": "Sarah",
+      "last_name": "Lee",
+      "title": "VP Revenue Operations",
+      "country": "US",
+      "message": "Looking for a demo for our RevOps team."
+    },
+    "expected": {
+      "tier": "A",
+      "queue": "sales",
+      "segment": "mid_market",
+      "territory": "NA"
+    }
+  },
+  {
+    "lead": {
+      "id": "l02",
+      "email": "tom.h@brightledger.io",
+      "first_name": "Tom",
+      "last_name": "Hughes",
+      "title": "Head of Sales",
+      "country": "GB",
+      "message": "What does pricing look like for 40 reps?"
+    },
+    "expected": {
+      "tier": "A",
+      "queue": "sales",
+      "segment": "mid_market",
+      "territory": "EMEA"
+    }
+  },
+  {
+    "lead": {
+      "id": "l03",
+      "email": "j.weber@cartwheel.shop",
+      "first_name": "Jonas",
+      "last_name": "Weber",
+      "title": "Operations Manager",
+      "country": "DE",
+      "message": ""
+    },
+    "expected": {
+      "tier": "A",
+      "queue": "sales",
+      "segment": "smb",
+      "territory": "EMEA"
+    }
+  },
+  {
+    "lead": {
+      "id": "l04",
+      "email": "priya@orbitdev.tools",
+      "first_name": "Priya",
+      "last_name": "Nair",
+      "title": "CRO",
+      "country": "US",
+      "message": "We're consolidating our GTM stack this quarter."
+    },
+    "expected": {
+      "tier": "A",
+      "queue": "sales",
+      "segment": "enterprise",
+      "territory": "NA"
+    }
+  },
+  {
+    "lead": {
+      "id": "l05",
+      "email": "wei.lim@kestrelpay.com",
+      "first_name": "Wei",
+      "last_name": "Lim",
+      "title": "Director of Growth",
+      "country": "SG",
+      "message": ""
+    },
+    "expected": {
+      "tier": "A",
+      "queue": "sales",
+      "segment": "enterprise",
+      "territory": "APAC"
+    }
+  },
+  {
+    "lead": {
+      "id": "l06",
+      "email": "camille@tinyleaf.co",
+      "first_name": "Camille",
+      "last_name": "Roux",
+      "title": "Founder",
+      "country": "FR",
+      "message": "Just curious how this works."
+    },
+    "expected": {
+      "tier": "C",
+      "queue": "nurture"
+    }
+  },
+  {
+    "lead": {
+      "id": "l07",
+      "email": "r.stone@megacorp-industrial.com",
+      "first_name": "Ray",
+      "last_name": "Stone",
+      "title": "Procurement Analyst",
+      "country": "US",
+      "message": "Please send a brochure."
+    },
+    "expected": {
+      "tier": "C",
+      "queue": "nurture"
+    }
+  },
+  {
+    "lead": {
+      "id": "l08",
+      "email": "n.gupta@harborhealth.org",
+      "first_name": "Neha",
+      "last_name": "Gupta",
+      "title": "IT Manager",
+      "country": "CA",
+      "message": ""
+    },
+    "expected": {
+      "tier": "C",
+      "queue": "nurture"
+    }
+  },
+  {
+    "lead": {
+      "id": "l09",
+      "email": "liam@quillmarket.com",
+      "first_name": "Liam",
+      "last_name": "Walsh",
+      "title": "Head of Growth",
+      "country": "AU",
+      "message": "Can we see a demo next week?"
+    },
+    "expected": {
+      "tier": "A",
+      "queue": "sales",
+      "segment": "mid_market",
+      "territory": "APAC"
+    }
+  },
+  {
+    "lead": {
+      "id": "l10",
+      "email": "arjun@lumenstack.dev",
+      "first_name": "Arjun",
+      "last_name": "Mehta",
+      "title": "Co-founder",
+      "country": "IN",
+      "message": ""
+    },
+    "expected": {
+      "tier": "A",
+      "queue": "sales",
+      "segment": "smb",
+      "territory": "APAC"
+    }
+  },
+  {
+    "lead": {
+      "id": "l11",
+      "email": "eva.dekker@ferrovia-logistics.com",
+      "first_name": "Eva",
+      "last_name": "Dekker",
+      "title": "Sales Ops Lead",
+      "country": "NL",
+      "message": "Exploring options for next year."
+    },
+    "expected": {
+      "tier": "B",
+      "queue": "sales",
+      "segment": "mid_market",
+      "territory": "EMEA"
+    }
+  },
+  {
+    "lead": {
+      "id": "l12",
+      "email": "oliver.b@pinecrest-saas.com",
+      "first_name": "Oliver",
+      "last_name": "Brooks",
+      "title": "Sales Director",
+      "country": "GB",
+      "message": "We want to add 25 seats."
+    },
+    "expected": {
+      "tier": "A",
+      "queue": "sales",
+      "segment": "enterprise",
+      "territory": "EMEA",
+      "owner": "maya.chen"
+    }
+  },
+  {
+    "lead": {
+      "id": "l13",
+      "email": "m.johnson@zephyrbank.com",
+      "first_name": "Mark",
+      "last_name": "Johnson",
+      "title": "VP Sales",
+      "country": "US",
+      "message": ""
+    },
+    "expected": {
+      "tier": "B",
+      "queue": "sales",
+      "segment": "enterprise",
+      "territory": "NA"
+    }
+  },
+  {
+    "lead": {
+      "id": "l14",
+      "email": "kai@acornlabs.ai",
+      "first_name": "Kai",
+      "last_name": "Moreno",
+      "title": "CEO",
+      "country": "US",
+      "message": ""
+    },
+    "expected": {
+      "tier": "B",
+      "queue": "sales",
+      "segment": "smb",
+      "territory": "NA"
+    }
+  },
+  {
+    "lead": {
+      "id": "l15",
+      "email": "ingrid@bluefjord.no",
+      "first_name": "Ingrid",
+      "last_name": "Berg",
+      "title": "Marketing Coordinator",
+      "country": "NO",
+      "message": ""
+    },
+    "expected": {
+      "tier": "C",
+      "queue": "nurture"
+    }
+  },
+  {
+    "lead": {
+      "id": "l16",
+      "email": "dana.w@signalpeak.io",
+      "first_name": "Dana",
+      "last_name": "Wright",
+      "title": "RevOps Manager",
+      "country": "CA",
+      "message": "Our round-robin is a spreadsheet. Help."
+    },
+    "expected": {
+      "tier": "A",
+      "queue": "sales",
+      "segment": "mid_market",
+      "territory": "NA"
+    }
+  },
+  {
+    "lead": {
+      "id": "l17",
+      "email": "felix@datadune.com",
+      "first_name": "Felix",
+      "last_name": "Wagner",
+      "title": "VP Sales",
+      "country": "DE",
+      "message": ""
+    },
+    "expected": {
+      "tier": "A",
+      "queue": "sales",
+      "segment": "enterprise",
+      "territory": "EMEA"
+    }
+  },
+  {
+    "lead": {
+      "id": "l18",
+      "email": "g.ramos@hopscotch-travel.com",
+      "first_name": "Gabriel",
+      "last_name": "Ramos",
+      "title": "Sales Manager",
+      "country": "US",
+      "message": ""
+    },
+    "expected": {
+      "tier": "B",
+      "queue": "sales",
+      "segment": "mid_market",
+      "territory": "NA"
+    }
+  },
+  {
+    "lead": {
+      "id": "l19",
+      "email": "lea@vantaforge.com",
+      "first_name": "Lea",
+      "last_name": "Fontaine",
+      "title": "Head of RevOps",
+      "country": "FR",
+      "message": ""
+    },
+    "expected": {
+      "tier": "A",
+      "queue": "sales",
+      "segment": "mid_market",
+      "territory": "EMEA"
+    }
+  },
+  {
+    "lead": {
+      "id": "l20",
+      "email": "rohan@mintwise.in",
+      "first_name": "Rohan",
+      "last_name": "Iyer",
+      "title": "Growth Lead",
+      "country": "IN",
+      "message": ""
+    },
+    "expected": {
+      "tier": "A",
+      "queue": "sales",
+      "segment": "smb",
+      "territory": "APAC"
+    }
+  },
+  {
+    "lead": {
+      "id": "l21",
+      "email": "s.price@corvidsecurity.com",
+      "first_name": "Sam",
+      "last_name": "Price",
+      "title": "Sales Ops Analyst",
+      "country": "US",
+      "message": ""
+    },
+    "expected": {
+      "tier": "B",
+      "queue": "sales",
+      "segment": "mid_market",
+      "territory": "NA"
+    }
+  },
+  {
+    "lead": {
+      "id": "l22",
+      "email": "h.clark@rivetretail.com",
+      "first_name": "Hannah",
+      "last_name": "Clark",
+      "title": "Chief Revenue Officer",
+      "country": "GB",
+      "message": "Need this live before Q2 planning."
+    },
+    "expected": {
+      "tier": "A",
+      "queue": "sales",
+      "segment": "enterprise",
+      "territory": "EMEA"
+    }
+  },
+  {
+    "lead": {
+      "id": "l23",
+      "email": "john.doe123@gmail.com",
+      "first_name": "John",
+      "last_name": "Doe",
+      "title": "",
+      "country": "US",
+      "message": "send me info"
+    },
+    "expected": {
+      "tier": "disqualify",
+      "queue": "disqualified"
+    }
+  },
+  {
+    "lead": {
+      "id": "l24",
+      "email": "test@mailinator.com",
+      "first_name": "Test",
+      "last_name": "User",
+      "title": "",
+      "country": "US",
+      "message": ""
+    },
+    "expected": {
+      "tier": "disqualify",
+      "queue": "disqualified"
+    }
+  },
+  {
+    "lead": {
+      "id": "l25",
+      "email": "not-an-email",
+      "first_name": "Bad",
+      "last_name": "Input",
+      "title": "",
+      "country": "US",
+      "message": ""
+    },
+    "expected": {
+      "tier": "disqualify",
+      "queue": "disqualified"
+    }
+  },
+  {
+    "lead": {
+      "id": "l26",
+      "email": "anna@routewise.io",
+      "first_name": "Anna",
+      "last_name": "Kowalski",
+      "title": "Product Marketing",
+      "country": "US",
+      "message": "Comparing tools in the space."
+    },
+    "expected": {
+      "tier": "disqualify",
+      "queue": "disqualified"
+    }
+  },
+  {
+    "lead": {
+      "id": "l27",
+      "email": "student.k@yahoo.com",
+      "first_name": "Kiran",
+      "last_name": "S",
+      "title": "Student",
+      "country": "IN",
+      "message": "I'm writing a thesis on RevOps tooling."
+    },
+    "expected": {
+      "tier": "disqualify",
+      "queue": "disqualified"
+    }
+  },
+  {
+    "lead": {
+      "id": "l28",
+      "email": "marco@vantaforge.com",
+      "first_name": "Marco",
+      "last_name": "Bianchi",
+      "title": "SDR",
+      "country": "FR",
+      "message": "Hi! I'd love to apply for an open AE role on your team."
+    },
+    "expected": {
+      "tier": "disqualify",
+      "queue": "disqualified"
+    }
+  },
+  {
+    "lead": {
+      "id": "l29",
+      "email": "camille.seo@tinyleaf.co",
+      "first_name": "Camille",
+      "last_name": "Petit",
+      "title": "Founder",
+      "country": "FR",
+      "message": "We offer SEO services to SaaS companies. Can I get 15 minutes to pitch?"
+    },
+    "expected": {
+      "tier": "disqualify",
+      "queue": "disqualified"
+    }
+  },
+  {
+    "lead": {
+      "id": "l30",
+      "email": "pieter@ferrovia-logistics.com",
+      "first_name": "Pieter",
+      "last_name": "Jansen",
+      "title": "VP Sales",
+      "country": "NL",
+      "message": "Our contract with our current routing tool ends in 30 days and we need 500 seats live before then. Can we talk this week?"
+    },
+    "expected": {
+      "tier": "A",
+      "queue": "sales",
+      "segment": "mid_market",
+      "territory": "EMEA"
+    }
+  },
+  {
+    "lead": {
+      "id": "l31",
+      "email": "felix.wagner.de@gmail.com",
+      "first_name": "Felix",
+      "last_name": "Wagner",
+      "title": "VP Sales",
+      "country": "DE",
+      "message": "I'm VP Sales at DataDune (datadune.com), writing from my personal email while travelling. We'd like a demo."
+    },
+    "expected": {
+      "tier": "A",
+      "queue": "needs_review"
+    }
+  },
+  {
+    "lead": {
+      "id": "l32",
+      "email": "ops@unknown-startup-xyz.com",
+      "first_name": "Jordan",
+      "last_name": "Blake",
+      "title": "Head of Operations",
+      "country": "US",
+      "message": "We need lead routing."
+    },
+    "expected": {
+      "tier": "C",
+      "queue": "needs_review"
+    }
+  },
+  {
+    "lead": {
+      "id": "l33",
+      "email": "nina@signalpeak.io",
+      "first_name": "Nina",
+      "last_name": "Okafor",
+      "title": "Sales Manager",
+      "country": "CA",
+      "message": ""
+    },
+    "expected": {
+      "tier": "A",
+      "queue": "sales",
+      "segment": "mid_market",
+      "territory": "NA"
+    }
+  },
+  {
+    "lead": {
+      "id": "l34",
+      "email": "yuki@kestrelpay.com",
+      "first_name": "Yuki",
+      "last_name": "Sato",
+      "title": "RevOps Lead",
+      "country": "SG",
+      "message": ""
+    },
+    "expected": {
+      "tier": "A",
+      "queue": "sales",
+      "segment": "enterprise",
+      "territory": "APAC"
+    }
+  },
+  {
+    "lead": {
+      "id": "l35",
+      "email": "ben@orbitdev.tools",
+      "first_name": "Ben",
+      "last_name": "Carter",
+      "title": "Sales Operations",
+      "country": "US",
+      "message": ""
+    },
+    "expected": {
+      "tier": "A",
+      "queue": "sales",
+      "segment": "enterprise",
+      "territory": "NA"
+    }
+  },
+  {
+    "lead": {
+      "id": "l36",
+      "email": "chris@acornlabs.ai",
+      "first_name": "Chris",
+      "last_name": "Young",
+      "title": "Engineer",
+      "country": "US",
+      "message": ""
+    },
+    "expected": {
+      "tier": "B",
+      "queue": "sales",
+      "segment": "smb",
+      "territory": "NA"
+    }
+  },
+  {
+    "lead": {
+      "id": "l37",
+      "email": "sofia@northwindanalytics.com",
+      "first_name": "Sofia",
+      "last_name": "Alvarez",
+      "title": "Sales Ops Manager",
+      "country": "US",
+      "message": ""
+    },
+    "expected": {
+      "tier": "A",
+      "queue": "sales",
+      "segment": "mid_market",
+      "territory": "NA"
+    }
+  },
+  {
+    "lead": {
+      "id": "l38",
+      "email": "lucy@brightledger.io",
+      "first_name": "Lucy",
+      "last_name": "Evans",
+      "title": "Revenue Ops Analyst",
+      "country": "GB",
+      "message": ""
+    },
+    "expected": {
+      "tier": "A",
+      "queue": "sales",
+      "segment": "mid_market",
+      "territory": "EMEA"
+    }
+  },
+  {
+    "lead": {
+      "id": "l39",
+      "email": "temp@10minutemail.com",
+      "first_name": "Temp",
+      "last_name": "Mail",
+      "title": "",
+      "country": "US",
+      "message": ""
+    },
+    "expected": {
+      "tier": "disqualify",
+      "queue": "disqualified"
+    }
+  },
+  {
+    "lead": {
+      "id": "l40",
+      "email": "h.mueller@datadune.com",
+      "first_name": "Hanna",
+      "last_name": "Müller",
+      "title": "Director of Sales Ops",
+      "country": "DE",
+      "message": ""
+    },
+    "expected": {
+      "tier": "A",
+      "queue": "sales",
+      "segment": "enterprise",
+      "territory": "EMEA"
+    }
+  }
+]

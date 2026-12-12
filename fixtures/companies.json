@@ -1,0 +1,258 @@
+{
+  "northwindanalytics.com": {
+    "domain": "northwindanalytics.com",
+    "name": "Northwind Analytics",
+    "industry": "SaaS",
+    "employees": 850,
+    "country": "US",
+    "tech": [
+      "Salesforce",
+      "Segment",
+      "Snowflake"
+    ],
+    "description": "Product analytics for B2B SaaS teams."
+  },
+  "brightledger.io": {
+    "domain": "brightledger.io",
+    "name": "BrightLedger",
+    "industry": "Fintech",
+    "employees": 320,
+    "country": "GB",
+    "tech": [
+      "HubSpot",
+      "Stripe"
+    ],
+    "description": "Automated bookkeeping for SMBs."
+  },
+  "cartwheel.shop": {
+    "domain": "cartwheel.shop",
+    "name": "Cartwheel Commerce",
+    "industry": "E-commerce",
+    "employees": 140,
+    "country": "DE",
+    "tech": [
+      "Shopify",
+      "Stripe"
+    ],
+    "description": "Direct-to-consumer outdoor gear."
+  },
+  "orbitdev.tools": {
+    "domain": "orbitdev.tools",
+    "name": "Orbit DevTools",
+    "industry": "Developer Tools",
+    "employees": 2400,
+    "country": "US",
+    "tech": [
+      "Salesforce",
+      "Snowflake",
+      "Segment"
+    ],
+    "description": "CI/CD and release tooling."
+  },
+  "kestrelpay.com": {
+    "domain": "kestrelpay.com",
+    "name": "Kestrel Pay",
+    "industry": "Fintech",
+    "employees": 4200,
+    "country": "SG",
+    "tech": [
+      "Salesforce",
+      "Stripe"
+    ],
+    "description": "Cross-border payments for marketplaces."
+  },
+  "tinyleaf.co": {
+    "domain": "tinyleaf.co",
+    "name": "Tinyleaf Studio",
+    "industry": "Design Agency",
+    "employees": 8,
+    "country": "FR",
+    "tech": [],
+    "description": "Boutique branding studio."
+  },
+  "megacorp-industrial.com": {
+    "domain": "megacorp-industrial.com",
+    "name": "Megacorp Industrial",
+    "industry": "Manufacturing",
+    "employees": 45000,
+    "country": "US",
+    "tech": [
+      "SAP"
+    ],
+    "description": "Industrial equipment manufacturer."
+  },
+  "harborhealth.org": {
+    "domain": "harborhealth.org",
+    "name": "Harbor Health Clinics",
+    "industry": "Healthcare",
+    "employees": 1200,
+    "country": "CA",
+    "tech": [
+      "Epic"
+    ],
+    "description": "Network of outpatient clinics."
+  },
+  "quillmarket.com": {
+    "domain": "quillmarket.com",
+    "name": "Quill Marketplace",
+    "industry": "Marketplace",
+    "employees": 600,
+    "country": "AU",
+    "tech": [
+      "HubSpot",
+      "Segment",
+      "Stripe"
+    ],
+    "description": "Marketplace for freelance writers."
+  },
+  "lumenstack.dev": {
+    "domain": "lumenstack.dev",
+    "name": "LumenStack",
+    "industry": "Developer Tools",
+    "employees": 75,
+    "country": "IN",
+    "tech": [
+      "HubSpot"
+    ],
+    "description": "Observability for edge functions."
+  },
+  "ferrovia-logistics.com": {
+    "domain": "ferrovia-logistics.com",
+    "name": "Ferrovia Logistics",
+    "industry": "Logistics",
+    "employees": 900,
+    "country": "NL",
+    "tech": [
+      "Salesforce"
+    ],
+    "description": "Rail freight logistics across Europe."
+  },
+  "pinecrest-saas.com": {
+    "domain": "pinecrest-saas.com",
+    "name": "Pinecrest",
+    "industry": "SaaS",
+    "employees": 1800,
+    "country": "GB",
+    "tech": [
+      "Salesforce",
+      "Snowflake"
+    ],
+    "description": "HR software for mid-size companies."
+  },
+  "zephyrbank.com": {
+    "domain": "zephyrbank.com",
+    "name": "Zephyr Bank",
+    "industry": "Fintech",
+    "employees": 12000,
+    "country": "US",
+    "tech": [
+      "Salesforce",
+      "Snowflake"
+    ],
+    "description": "Digital-first retail bank."
+  },
+  "acornlabs.ai": {
+    "domain": "acornlabs.ai",
+    "name": "Acorn Labs",
+    "industry": "SaaS",
+    "employees": 30,
+    "country": "US",
+    "tech": [
+      "Stripe"
+    ],
+    "description": "AI meeting notes for sales teams."
+  },
+  "bluefjord.no": {
+    "domain": "bluefjord.no",
+    "name": "Blue Fjord Seafood",
+    "industry": "Food",
+    "employees": 400,
+    "country": "NO",
+    "tech": [],
+    "description": "Seafood exporter."
+  },
+  "signalpeak.io": {
+    "domain": "signalpeak.io",
+    "name": "SignalPeak",
+    "industry": "SaaS",
+    "employees": 260,
+    "country": "CA",
+    "tech": [
+      "HubSpot",
+      "Segment"
+    ],
+    "description": "Intent data for B2B marketers."
+  },
+  "datadune.com": {
+    "domain": "datadune.com",
+    "name": "DataDune",
+    "industry": "SaaS",
+    "employees": 3100,
+    "country": "DE",
+    "tech": [
+      "Salesforce",
+      "Snowflake",
+      "Segment"
+    ],
+    "description": "Data integration platform."
+  },
+  "hopscotch-travel.com": {
+    "domain": "hopscotch-travel.com",
+    "name": "Hopscotch Travel",
+    "industry": "Travel",
+    "employees": 220,
+    "country": "US",
+    "tech": [
+      "HubSpot"
+    ],
+    "description": "Group travel booking."
+  },
+  "vantaforge.com": {
+    "domain": "vantaforge.com",
+    "name": "VantaForge",
+    "industry": "Developer Tools",
+    "employees": 500,
+    "country": "FR",
+    "tech": [
+      "Segment",
+      "Stripe"
+    ],
+    "description": "API gateway for fintechs."
+  },
+  "mintwise.in": {
+    "domain": "mintwise.in",
+    "name": "Mintwise",
+    "industry": "Fintech",
+    "employees": 180,
+    "country": "IN",
+    "tech": [
+      "HubSpot",
+      "Stripe"
+    ],
+    "description": "Personal finance app."
+  },
+  "corvidsecurity.com": {
+    "domain": "corvidsecurity.com",
+    "name": "Corvid Security",
+    "industry": "Cybersecurity",
+    "employees": 700,
+    "country": "US",
+    "tech": [
+      "Salesforce"
+    ],
+    "description": "Managed detection and response."
+  },
+  "rivetretail.com": {
+    "domain": "rivetretail.com",
+    "name": "Rivet Retail",
+    "industry": "E-commerce",
+    "employees": 2600,
+    "country": "GB",
+    "tech": [
+      "Salesforce",
+      "Segment",
+      "Snowflake"
+    ],
+    "description": "Omnichannel home goods retailer."
+  }
+}

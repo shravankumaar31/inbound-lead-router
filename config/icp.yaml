@@ -1,0 +1,32 @@
+# Ideal Customer Profile. RevOps owns this file: change it, re-run `leadrouter eval`, ship.
+seller:
+  name: YourCo
+  product: a revenue orchestration platform for B2B sales teams
+
+target:
+  employees: {min: 50, max: 5000}          # half credit within 2x of either edge
+  industries: [SaaS, Fintech, E-commerce, Developer Tools, Marketplace]
+  countries: [US, CA, GB, DE, FR, NL, AU, IN, SG]
+  tech_signals: [Salesforce, HubSpot, Segment, Snowflake, Stripe]
+
+# Points per component; they add up to 100.
+weights:
+  employees: 30
+  industry: 25
+  geo: 15
+  tech: 20      # full credit at 2+ matching tech signals
+  email: 10     # work email
+
+tiers:          # minimum score for each tier; anything lower is C
+  A: 80
+  B: 60
+
+competitors: [routewise.io, leadflow.example]
+
+personas:       # first match wins, checked against the lead's title
+  economic_buyer: [chief, cro, ceo, coo, founder, co-founder, vp, vice president, head of, director]
+  champion: [manager, lead, ops, operations, enablement]
+  end_user: [rep, sdr, bdr, ae, account executive, analyst, engineer, coordinator]
+
+# Agent answers below this confidence go to a human review queue instead of an AE.
+review_confidence_threshold: 0.6
