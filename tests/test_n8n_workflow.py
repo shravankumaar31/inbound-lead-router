@@ -37,3 +37,12 @@ def test_ids_unique_and_no_credentials_shipped():
     ids = [n["id"] for n in WF["nodes"]]
     assert len(ids) == len(set(ids))
     assert all("credentials" not in n for n in WF["nodes"])
+
+
+def test_node_versions_are_widely_supported():
+    """Newest node versions can be missing from a user's n8n, which then drops the node's connections.
+
+    HubSpot 2.3 did exactly that on a fresh Docker install, so pin versions that have shipped for a long time.
+    """
+    hubspot = next(n for n in WF["nodes"] if n["type"] == "n8n-nodes-base.hubspot")
+    assert hubspot["typeVersion"] <= 2.1

@@ -211,7 +211,7 @@
       "id": "73741cfd-6c22-4934-9cba-2120678fdc0a",
       "name": "HubSpot: Upsert Contact",
       "type": "n8n-nodes-base.hubspot",
-      "typeVersion": 2.3,
+      "typeVersion": 2.1,
       "position": [
         1020,
         240
