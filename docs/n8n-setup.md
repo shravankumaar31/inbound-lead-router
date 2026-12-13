@@ -52,7 +52,12 @@ curl -X POST http://localhost:5678/webhook-test/inbound-lead \
   -d @fixtures/one_lead.json
 ```
 
-The response is the full routing decision. Activate the workflow to use the production URL `/webhook/inbound-lead`.
+n8n shows "Waiting for trigger event" until this request arrives. That's normal: it listens for exactly one
+request, so click **Execute workflow** again before each test lead.
+
+The response is the full routing decision. Without Slack/HubSpot credentials, the run stops at the first Slack or
+HubSpot node with "Node does not have any credentials set" and is marked as an error. The routing itself
+succeeded; check the Switch output. Activate the workflow to use the production URL `/webhook/inbound-lead`.
 
 ## Running n8n without Docker
 

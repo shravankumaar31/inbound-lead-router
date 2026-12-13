@@ -76,7 +76,7 @@ The model defaults to `claude-haiku-5-5` (fast and cheap for high-volume classif
 docker compose up --build      # router on :8000, n8n on :5678
 ```
 
-Then import `n8n/inbound-lead-router.json` (steps in [docs/n8n-setup.md](docs/n8n-setup.md)).
+Then import `n8n/inbound-lead-router.json` (steps in [docs/n8n-setup.md](docs/n8n-setup.md)). Tested on macOS (Apple Silicon) with Docker Desktop and the free self-hosted n8n.
 
 ## The agent
 
