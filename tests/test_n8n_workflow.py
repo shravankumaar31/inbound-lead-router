@@ -46,3 +46,9 @@ def test_node_versions_are_widely_supported():
     """
     hubspot = next(n for n in WF["nodes"] if n["type"] == "n8n-nodes-base.hubspot")
     assert hubspot["typeVersion"] <= 2.1
+
+
+def test_slack_messages_have_no_localhost_footer():
+    for n in WF["nodes"]:
+        if n["type"] == "n8n-nodes-base.slack":
+            assert n["parameters"]["otherOptions"]["includeLinkToWorkflow"] is False

@@ -40,6 +40,29 @@ The workflow ships without credentials. Open each node and pick or create one:
 | Slack: Alert Owner / Review Queue | Slack API | Change the channel names (`#sales-alerts`, `#revops-review`) to yours |
 | HubSpot: Upsert Contact | HubSpot App Token | A private app with `crm.objects.contacts.write` |
 
+### Slack (free workspace)
+
+1. In Slack, create two public channels: `#sales-alerts` and `#revops-review`.
+2. At https://api.slack.com/apps, click **Create New App**, then either:
+   - **Paste a manifest** with the JSON below, or
+   - create it from scratch, then under **OAuth & Permissions → Bot Token Scopes** add `chat:write` and
+     `chat:write.public`. The second scope lets the bot post without being invited to each channel.
+3. Click **Install to *your workspace*** → **Allow**, then copy the **Bot User OAuth Token** (`xoxb-...`).
+4. In n8n, open **Slack: Alert Owner** → **Credential to connect with** → **Create new credential** → paste the token
+   as the **Access Token**. Select the same credential in **Slack: Review Queue**. Save the workflow.
+
+```json
+{
+  "display_information": { "name": "Lead Router" },
+  "features": { "bot_user": { "display_name": "Lead Router", "always_online": false } },
+  "oauth_config": { "scopes": { "bot": ["chat:write", "chat:write.public"] } },
+  "settings": { "org_deploy_enabled": false, "socket_mode_enabled": false, "token_rotation_enabled": false }
+}
+```
+
+Test: a tier A lead posts "Tier A lead for *owner* (SLA 5 min)" in `#sales-alerts`; the unknown-startup lead posts
+"Lead needs review" in `#revops-review`. Run the same lead twice and the owner alternates (round-robin).
+
 You can test without credentials: run the workflow and watch the Switch pick a branch. The Slack and HubSpot nodes will error, which is expected.
 
 ## 4. Send a test lead

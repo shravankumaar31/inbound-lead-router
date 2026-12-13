@@ -183,7 +183,9 @@
         },
         "messageType": "text",
         "text": "=:rotating_light: *Tier {{ $json.qualification.tier }} lead* for *{{ $json.route.owner }}* (SLA {{ $json.route.sla_minutes }} min)\n*{{ $json.lead.first_name }} {{ $json.lead.last_name }}*, {{ $json.lead.title || 'no title' }} at *{{ $json.enrichment.company ? $json.enrichment.company.name : $json.lead.email.split('@')[1] }}*\nICP score {{ $json.qualification.score.total }}/100 \u00b7 {{ $json.route.segment }} \u00b7 {{ $json.route.territory }}\n{{ $json.qualification.reasons.map(r => '\u2022 ' + r).join('\\n') }}",
-        "otherOptions": {}
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
       }
     },
     {
@@ -204,7 +206,9 @@
         },
         "messageType": "text",
         "text": "=:mag: *Lead needs review*: {{ $json.lead.email }}\nAgent said tier {{ $json.qualification.tier }} (confidence {{ $json.qualification.confidence }}), rules said {{ $json.qualification.score.rule_tier }}.\nWhy: {{ $json.route.reasons.join('; ') }}\nDecision: http://localhost:8000/decisions/{{ $json.lead.id }}",
-        "otherOptions": {}
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
       }
     },
     {
