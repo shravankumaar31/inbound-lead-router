@@ -137,7 +137,23 @@ The baseline's misses are exactly the intent cases:
 | l30 | A | B | "Our contract... ends in 30 days and we need 500 seats live" |
 | l31 | A → review | disqualify | "I'm VP Sales at DataDune (datadune.com), writing from my personal email" |
 
-**With Claude** (`leadrouter eval --live`): _run it with your key and paste the table here, including cost per lead and latency._
+**With Claude** (`leadrouter eval --live`, model `claude-haiku-5-5`, same 40 leads):
+
+| metric | rules baseline | with Claude |
+|---|---|---|
+| tier accuracy | 90.0% | **97.5%** |
+| queue accuracy | 92.5% | **97.5%** |
+| placement accuracy (sales leads) | 100.0% | 100.0% |
+| disqualify precision | 85.7% | **100.0%** |
+| disqualify recall | 75.0% | **87.5%** |
+| avg cost per lead | $0 | $0.00086 (~$0.86 per 1,000 leads) |
+| avg latency per lead | ~0 ms | 5.3 s |
+
+Claude fixed all four intent cases: the job seeker and the SEO vendor are disqualified, the urgent 500-seat buyer goes up to A, and the VP writing from Gmail goes to human review.
+
+The one miss is safe. For l23 (`john.doe123@gmail.com`, "send me info") the expected result is disqualify. Claude scored it C with low confidence, so the guardrail sent it to `needs_review`. It went to a human, not to an AE's queue.
+
+5 seconds per lead is fine for routing: an A-tier lead's SLA is 5 minutes.
 
 ## Configuration
 
