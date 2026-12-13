@@ -14,10 +14,24 @@ A demo request lands on your website. Within seconds this router:
 
 It runs end to end in **demo mode with no API key**, so anyone can clone it and see it work in about 60 seconds.
 
-![The n8n workflow after a run: the router call succeeds and the Switch sends a disqualified lead down the Log Only branch](docs/images/n8n-workflow.webp)
-<sub>The n8n workflow running locally: webhook → AI router → Switch on queue → Slack / HubSpot / log. Slack and HubSpot show warnings until credentials are connected.</sub>
+![n8n workflow after a live run: the router call, the Switch, the Slack alert and the HubSpot upsert all succeed](docs/images/n8n-workflow.webp)
+<sub>A real run on a laptop: n8n webhook → AI router → Switch on queue → Slack alert → HubSpot upsert, all green.</sub>
 
 ---
+
+## See it work
+
+One form submission ends up in two places within seconds.
+
+**Slack: the owner is alerted, with the reasons and the SLA**
+
+![Slack alert: Tier A lead for elena.rossi, SLA 5 min, with ICP score and reasons](docs/images/slack-alert.webp)
+
+**HubSpot: the contact is created with title and company, linked to the account**
+
+![HubSpot contact record for Sarah Lee, VP Revenue Operations at Northwind Analytics](docs/images/hubspot-contact.webp)
+
+<sub>All companies and people are fictional test data. Slack and HubSpot run on their free plans; n8n is the free self-hosted edition.</sub>
 
 ## Why this exists
 
@@ -79,7 +93,7 @@ The model defaults to `claude-haiku-5-5` (fast and cheap for high-volume classif
 docker compose up --build      # router on :8000, n8n on :5678
 ```
 
-Then import `n8n/inbound-lead-router.json` (steps in [docs/n8n-setup.md](docs/n8n-setup.md)). Tested on macOS (Apple Silicon) with Docker Desktop and the free self-hosted n8n.
+Then import `n8n/inbound-lead-router.json` (steps in [docs/n8n-setup.md](docs/n8n-setup.md)). Tested end to end on macOS (Apple Silicon) with Docker Desktop, the free self-hosted n8n, a free Slack workspace and the free HubSpot CRM.
 
 ## The agent
 

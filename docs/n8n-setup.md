@@ -65,6 +65,21 @@ Test: a tier A lead posts "Tier A lead for *owner* (SLA 5 min)" in `#sales-alert
 
 You can test without credentials: run the workflow and watch the Switch pick a branch. The Slack and HubSpot nodes will error, which is expected.
 
+### HubSpot (free CRM)
+
+New HubSpot accounts no longer offer private apps; they use **service keys** instead.
+
+1. In HubSpot: **⚙ Settings → Development → Legacy Apps**. If it says legacy apps aren't available on this account,
+   click **Create a service key**. Older accounts can create a private app there instead; the token works the same.
+2. Name it `Lead Router` and add the scopes `crm.objects.contacts.read` and `crm.objects.contacts.write`.
+3. Create it and copy the key.
+4. In n8n, open **HubSpot: Upsert Contact** → **Credential to connect with** → **Create new credential**. Under
+   **Connect using**, pick **APP Token** (called **Service Key** in newer n8n), **not API Key**: HubSpot switched
+   off API keys in 2022. Paste the key and save. It should say "Connection tested successfully".
+
+Test: send the sample lead, then check **CRM → Contacts** for Sarah Lee, VP Revenue Operations, associated with
+Northwind Analytics.
+
 ## 4. Send a test lead
 
 Click **Execute workflow** (test mode), then:
