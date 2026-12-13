@@ -12,6 +12,14 @@
 5. `DecisionStore.save` writes one row with the full result as JSON, so any routing can be audited later.
 6. `/route` returns the decision. `/webhooks/lead` also runs the service's sinks.
 
+## MCP front door
+
+`leadrouter mcp` (`mcp_server.py`) wraps the same `LeadRouter` as six MCP tools over stdio. `route_lead` calls
+`LeadRouter.route()`. The read tools query `DecisionStore`, and `enrich_lead`/`score_lead` call the provider and
+`scoring.py` directly, with no model call. There is no business logic in the MCP layer, so n8n, the API and Claude
+Desktop can't disagree about a lead. `route_lead` defaults to `notify=false`, so trying out a lead from a chat
+doesn't alert a rep. Tools are annotated read-only where they are, so clients can auto-approve them.
+
 ## Design choices
 
 - **Manual tool loop, not a framework.** About 60 lines, every step visible and testable, with no beta dependency.
@@ -32,4 +40,4 @@
 | ~1k leads/day | As is: one container, SQLite |
 | ~50k leads/day | Postgres for the store; webhook enqueues to Redis/SQS; N workers call `LeadRouter.route` |
 | Multi-team | Config per business unit (`LEADROUTER_CONFIG_DIR`); eval set per unit |
-| Agent-native ops | Phase 2 MCP server: agents call `route_lead`, `list_needs_review` and work the queue |
+| Agent-native ops | MCP server (done): agents call `route_lead`, `list_decisions(queue="needs_review")` and work the queue; add the streamable-HTTP transport to share one server across a team |

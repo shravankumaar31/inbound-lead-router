@@ -1,4 +1,4 @@
-"""Command line: `leadrouter run | serve | eval | report`."""
+"""Command line: `leadrouter run | serve | eval | report | mcp`."""
 
 from __future__ import annotations
 
@@ -85,6 +85,14 @@ def report():
 
     store = DecisionStore(Settings.from_env(demo=True).db_path)
     console.print_json(dumps(store.report()))
+
+
+@app.command()
+def mcp(demo: bool | None = DemoOpt):
+    """Start the MCP server on stdio, for Claude Desktop, Claude Code or any MCP client."""
+    from .mcp_server import build_server
+
+    build_server(LeadRouter(Settings.from_env(demo=demo))).run("stdio")
 
 
 if __name__ == "__main__":

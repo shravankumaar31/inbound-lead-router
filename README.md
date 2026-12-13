@@ -1,6 +1,6 @@
 # Inbound Lead Router
 
-**An AI agent that enriches, qualifies and routes inbound B2B leads in seconds, with guardrails, evals, and an n8n workflow on top.**
+**An AI agent that enriches, qualifies and routes inbound B2B leads in seconds, with guardrails, evals, an n8n workflow, and an MCP server so Claude can work the lead queue.**
 
 ![CI](https://github.com/shravankumaar31/inbound-lead-router/actions/workflows/ci.yml/badge.svg)
 
@@ -11,6 +11,7 @@ A demo request lands on your website. Within seconds this router:
 3. **Routes** it. Segment, territory and round-robin owner come from YAML. Existing customers go to their account owner. An SLA is attached.
 4. **Acts**. n8n (or the service itself) alerts the owner in Slack and upserts the contact in the CRM.
 5. **Logs** every decision with its inputs, tool calls, score, latency and cost, so RevOps can audit any routing.
+6. **Answers questions** through MCP: ask Claude Desktop *"what's in the review queue and why?"* and it reads the same decision log.
 
 It runs end to end in **demo mode with no API key**, so anyone can clone it and see it work in about 60 seconds.
 
@@ -60,6 +61,8 @@ flowchart LR
     S -->|needs_review| RV[Slack: review queue]
     S -->|nurture| HS
     S -->|disqualified| NO[Log only]
+    CD[Claude Desktop /<br/>Claude Code] <-->|MCP stdio| M[leadrouter mcp]
+    M --> SVC
 ```
 
 ## Quickstart (60 seconds, no API key)
@@ -171,6 +174,29 @@ Change a rule, run `leadrouter eval`, and see the impact before you ship.
 | `LEADROUTER_DB` | `decisions.db` | SQLite path |
 | `SLACK_WEBHOOK_URL` | unset | the service's own Slack alerts (`/webhooks/lead`) |
 
+## Use it from Claude (MCP)
+
+`leadrouter mcp` is an MCP server with 6 tools (`route_lead`, `enrich_lead`, `score_lead`, `get_decision`, `list_decisions`, `routing_report`), the YAML rules as resources, and a *Triage the review queue* prompt. Add it to Claude Desktop (**Settings → Developer → Edit Config**):
+
+```json
+{
+  "mcpServers": {
+    "lead-router": {
+      "command": "/usr/local/bin/docker",
+      "args": ["compose", "-f", "/Users/YOU/inbound-lead-router/docker-compose.yml",
+               "run", "--rm", "-T", "router", "leadrouter", "mcp"]
+    }
+  }
+}
+```
+
+Then ask:
+- *"What's in the lead router's review queue, and why was each one flagged?"*
+- *"Why did Pieter Jansen go to sales as tier A when the rules said B?"*
+- *"Show the routing report. How often did the AI override the rules, and what did it cost?"*
+
+It shares the decision log with the Docker router, so leads routed through n8n are there too. Setup with uv or Claude Code, the full tool list and troubleshooting: [docs/mcp.md](docs/mcp.md).
+
 ## API
 
 | Endpoint | |
@@ -198,12 +224,14 @@ src/leadrouter/
   store.py         SQLite decision log
   core.py          LeadRouter.route(): the one entry point
   api.py, cli.py   FastAPI + Typer
-tests/             unit, agent-loop, mocked-SDK and end-to-end tests
+  mcp_server.py    MCP server: the same router as tools for Claude
+tests/             unit, agent-loop, mocked-SDK, MCP and end-to-end tests
 ```
 
 ## Roadmap: how it scales
 
-- **Phase 2: MCP server.** Expose `route_lead`, `score_lead` and `list_needs_review` so Claude Desktop or any agent can work the lead queue directly.
+- ~~**Phase 2: MCP server.**~~ Done: `leadrouter mcp`, see [docs/mcp.md](docs/mcp.md).
+- Graded ICP scoring (size bands, core vs. secondary markets, seniority) and a `calibrate` command that suggests weights and tier cutoffs from closed-won CRM history.
 - Queue (Redis/SQS) between the webhook and workers. Postgres instead of SQLite.
 - Real enrichment providers (Clay, Apollo) and CRM sinks (HubSpot, Salesforce) behind the existing interfaces.
 - Signal-based outbound: the same pipeline, fed by intent signals instead of forms.
