@@ -14,6 +14,9 @@ A demo request lands on your website. Within seconds this router:
 
 It runs end to end in **demo mode with no API key**, so anyone can clone it and see it work in about 60 seconds.
 
+![The n8n workflow after a run: the router call succeeds and the Switch sends a disqualified lead down the Log Only branch](docs/images/n8n-workflow.webp)
+<sub>The n8n workflow running locally: webhook → AI router → Switch on queue → Slack / HubSpot / log. Slack and HubSpot show warnings until credentials are connected.</sub>
+
 ---
 
 ## Why this exists
