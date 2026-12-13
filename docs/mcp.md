@@ -14,7 +14,7 @@ answers always match what n8n did.
 | `score_lead` | Rules-only ICP score with the points per factor, weights and tier cutoffs | no | no |
 | `get_decision` | Full audit record for one lead | no | no |
 | `list_decisions` | Recent decisions, optionally for one queue (`needs_review`, `sales`, …) | no | no |
-| `routing_report` | Leads by queue, tier and owner; latency; AI cost; how often the AI overrode the rules | no | no |
+| `routing_report` | Leads by queue, tier and owner; latency; AI cost; how often the AI overrode the rules; the same split per model (`fake-rules-agent` rows are from demo mode) | no | no |
 
 **Resources:** `config://icp` and `config://routing` (the YAML rules), so Claude can explain *why* a lead scored
 as it did.

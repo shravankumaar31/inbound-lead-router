@@ -103,8 +103,10 @@ def build_server(router: LeadRouter) -> MCPServer:
     @server.tool(annotations=READ_ONLY)
     def routing_report() -> dict[str, Any]:
         """Totals from the decision log: leads by queue, tier and sales owner, average latency, total and average
-        AI cost, and how often the AI agent's tier differed from the rules tier."""
-        return {"mode": mode, **router.store.report()}
+        AI cost, and how often the AI agent's tier differed from the rules tier. by_model splits the log by the
+        model that made each decision: fake-rules-agent rows came from demo mode, with no AI call.
+        server_mode is how this server is running now, which can differ from how older leads were routed."""
+        return {"server_mode": mode, **router.store.report()}
 
     @server.resource("config://icp", name="icp", title="ICP scoring rules", mime_type="text/yaml",
                      description="Ideal customer profile: target firmographics, weights, tier cutoffs, personas.")

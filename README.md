@@ -195,6 +195,12 @@ Then ask:
 - *"Why did Pieter Jansen go to sales as tier A when the rules said B?"*
 - *"Show the routing report. How often did the AI override the rules, and what did it cost?"*
 
+| Review queue, with the reasons each lead was flagged | Explaining an AI override, plus the routing report |
+|---|---|
+| ![Claude Desktop lists the three leads in the review queue and explains each flag](docs/images/mcp-review-queue.webp) | ![Claude Desktop explains why Pieter Jansen was upgraded from B to A and shows cost and override counts](docs/images/mcp-routing-report.webp) |
+
+<sub>Real answers from Claude Desktop, using the MCP tools on leads that went through the n8n workflow.</sub>
+
 It shares the decision log with the Docker router, so leads routed through n8n are there too. Setup with uv or Claude Code, the full tool list and troubleshooting: [docs/mcp.md](docs/mcp.md).
 
 ## API
