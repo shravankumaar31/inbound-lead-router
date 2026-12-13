@@ -76,7 +76,10 @@ def test_route_then_read_back(server, router):
     assert [d["email"] for d in review["decisions"]] == [unknown["email"]]
     assert everything["count"] == 3
     assert report["leads"] == 3 and report["by_queue"] == {"sales": 1, "needs_review": 1, "disqualified": 1}
-    assert report["by_model"]["fake-rules-agent"]["leads"] == 3 and report["server_mode"].startswith("demo")
+    demo = report["by_model"]["fake-rules-agent"]
+    assert demo["leads"] == 3 and demo["total_cost_usd"] == 0 and demo["avg_latency_ms"] is not None
+    assert report["server_mode"].startswith("demo")
+    assert sarah["llm_calls"] == 0  # the scripted demo agent makes no model calls
     assert missing.is_error and "list_decisions" in missing.content[0].text
     assert not router.settings.crm_out_path.exists()  # notify defaults to False: no CRM file, no Slack
 

@@ -57,7 +57,8 @@ def build_server(router: LeadRouter) -> MCPServer:
         return {**_summary(result), "persona": result.qualification.persona,
                 "score_components": result.qualification.score.components,
                 "tools_used": result.enrichment.tool_calls, "latency_ms": result.latency_ms,
-                "model": result.usage.model, "sla_minutes": result.route.sla_minutes}
+                "model": result.usage.model, "llm_calls": result.usage.llm_calls,
+                "sla_minutes": result.route.sla_minutes}
 
     @server.tool(annotations=READ_ONLY)
     def enrich_lead(email: str, domain: str | None = None) -> dict[str, Any]:
@@ -103,8 +104,9 @@ def build_server(router: LeadRouter) -> MCPServer:
     @server.tool(annotations=READ_ONLY)
     def routing_report() -> dict[str, Any]:
         """Totals from the decision log: leads by queue, tier and sales owner, average latency, total and average
-        AI cost, and how often the AI agent's tier differed from the rules tier. by_model splits the log by the
-        model that made each decision: fake-rules-agent rows came from demo mode, with no AI call.
+        AI cost, and how often the AI agent's tier differed from the rules tier. The top-level averages mix every
+        model; by_model gives leads, cost, latency and overrides per model. fake-rules-agent rows came from demo
+        mode, with no AI call, so use the real model's row for AI cost and speed.
         server_mode is how this server is running now, which can differ from how older leads were routed."""
         return {"server_mode": mode, **router.store.report()}
 

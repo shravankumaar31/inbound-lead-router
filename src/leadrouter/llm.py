@@ -83,6 +83,7 @@ class FakeLLM:
     """
 
     model = "fake-rules-agent"
+    calls_api = False  # scripted turns are not model calls: usage.llm_calls stays 0
 
     def create(self, *, system: str, messages: list[dict], tools: list[dict]) -> LLMTurn:
         lead = json.loads(_LEAD_JSON.search(messages[0]["content"]).group(1))

@@ -31,7 +31,7 @@ def test_fake_agent_enriches_then_submits(icp, provider):
     enr, q, usage = QualificationAgent(FakeLLM(), provider, icp).run(Lead(email="sarah@northwindanalytics.com"))
     assert enr.tool_calls == ["classify_email_type", "lookup_company", "score_against_icp"]
     assert (q.tier, q.source) == ("A", "agent")
-    assert usage.llm_calls == 4  # three tools + submit
+    assert usage.llm_calls == 0 and usage.cost_usd == 0  # scripted turns are not model calls
 
 
 def test_intent_aware_model_can_disqualify_a_job_seeker(icp, provider):

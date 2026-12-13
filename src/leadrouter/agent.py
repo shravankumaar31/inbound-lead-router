@@ -116,7 +116,8 @@ class QualificationAgent:
                 log.warning("LLM call failed for %s: %s", lead.id, exc)
                 failure = f"LLM error: {type(exc).__name__}"
                 break
-            usage.llm_calls += 1
+            if getattr(self.llm, "calls_api", True):
+                usage.llm_calls += 1
             usage.input_tokens += turn.input_tokens
             usage.output_tokens += turn.output_tokens
 
