@@ -86,7 +86,8 @@ class DecisionStore:
                 "avg_latency_ms": r["avg_latency"], "agent_overrode_rules": r["overrides"]}
                 for r in c.execute(
                     "SELECT model, COUNT(*) AS n, ROUND(SUM(cost_usd), 6) AS cost, "
-                    "ROUND(AVG(cost_usd), 6) AS avg_cost, ROUND(AVG(latency_ms)) AS avg_latency, SUM(tier != rule_tier) AS overrides "
+                    "ROUND(AVG(cost_usd), 6) AS avg_cost, ROUND(AVG(latency_ms)) AS avg_latency, "
+                    "SUM(tier != rule_tier) AS overrides "
                     "FROM decisions GROUP BY model ORDER BY n DESC")}
         return {**totals, "by_queue": by_queue, "by_tier": by_tier, "sales_by_owner": by_owner,
                 "agent_overrode_rules": overrides, "by_model": by_model}
